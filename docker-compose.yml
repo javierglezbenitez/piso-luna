@@ -1,0 +1,28 @@
+# Local Docker deployment for the MVP. The deploy script picks the image tag
+# via --env-file .env.staging (app:staging) or .env.prod (app:prod), so the
+# same file serves both environments.
+services:
+  app:
+    build: .
+    image: ${APP_IMAGE:-app:local}
+    ports:
+      # Bind to loopback only: mitigates S-01 (the MVP has no auth, so publishing
+      # on 0.0.0.0 would let any LAN host read and add expenses). Inside the
+      # container the app listens on 0.0.0.0; isolation happens here.
+      - "127.0.0.1:${APP_PORT:-5000}:3000"
+    environment:
+      NODE_ENV: production
+      HOST: "0.0.0.0"
+      PORT: "3000"
+      DATABASE_PATH: /data/app.db
+      APP_VERSION: ${APP_VERSION:-local}
+      # Fixed flat demo members; the seed is idempotent. Set SEED_DEMO=0 to skip.
+      SEED_DEMO: ${SEED_DEMO:-1}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      TZ: ${TZ:-Europe/Madrid}
+    volumes:
+      - app-data:/data
+    restart: unless-stopped
+
+volumes:
+  app-data:

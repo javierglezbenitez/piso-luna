@@ -1,0 +1,45 @@
+# Canonical local pipeline for the "Piso Luna" MVP (T-01).
+# This is NOT a GitHub Actions file: an agent or a person runs these commands
+# in order. The real CI lives in .github/workflows/ci.yml (GitHub Actions,
+# free for public repositories); this manifest adds the local CD and rollback
+# steps that the workflow does not run. Zero-cost tools only: Node 24 LTS,
+# npm, Vitest, Docker + Compose and the scripts in scripts/.
+# Local images: app:staging (port 5001) and app:prod (port 5000).
+# app:prod-previous keeps the last known-good production image.
+
+version: 1
+runtime: node:24-bookworm-slim
+
+ci:
+  # Reproducible install from package-lock.json (prebuilt native binaries;
+  # install scripts skipped to avoid node-gyp/Python in CI and Docker).
+  - install: npm ci --ignore-scripts
+  # TypeScript check; fails the pipeline on any type error.
+  - lint: npm run lint
+  # Explicit typecheck step requested by T-01.
+  - typecheck: npm run typecheck
+  # Vitest: unit and integration tests with a temporary SQLite database.
+  - test: npm test
+  # Compile TypeScript to dist/ (entrypoint: dist/api/server.js).
+  - build: npm run build
+  # Playwright e2e stays outside the pipeline (needs Docker + a browser).
+  # Manual: npm run e2e:install and npm run e2e against http://localhost:5001.
+
+cd:
+  # Build app:staging and start it with Compose on http://localhost:5001.
+  - deploy_staging: node scripts/deploy.mjs staging
+  # Wait up to 30 s for /health; requires {"status":"ok"}.
+  - smoke_staging: node scripts/smoke.mjs http://localhost:5001
+  # Tag app:staging as app:prod (saving app:prod-previous) and publish on 5000.
+  - deploy_prod: node scripts/deploy.mjs prod
+  # Verify production; if it fails, run the rollback step.
+  - smoke_prod: node scripts/smoke.mjs http://localhost:5000
+
+rollback:
+  # Restore app:prod-previous on http://localhost:5000.
+  # If no previous image exists, production is stopped (explicit failure).
+  - restore_prod: node scripts/deploy.mjs rollback
+
+# Secrets: none. Local configuration lives in .env (ignored by git).
+# .env.staging and .env.prod only carry APP_PORT, APP_IMAGE and APP_VERSION.
+# Without Docker: "npm run dev" on port 3000 and skip cd/rollback.

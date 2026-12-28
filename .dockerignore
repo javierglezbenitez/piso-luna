@@ -1,0 +1,17 @@
+node_modules
+dist
+data
+coverage
+test
+docs
+e2e
+_backup-2026-12-15
+playwright-report
+test-results
+.github
+.git
+.gitignore
+.env
+.env.*
+*.db
+*.log

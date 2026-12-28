@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Gastos compartidos de Piso Luna" />
+    <meta name="theme-color" content="#1f5c3f" />
+    <title>Piso Luna — Gastos compartidos</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    <header class="top">
+      <h1>Piso Luna</h1>
+      <p class="tagline">Gastos compartidos del piso</p>
+    </header>
+
+    <main id="main">
+      <div id="load-error" class="banner" role="alert" hidden>
+        <p id="load-error-text">No hemos podido cargar los datos.</p>
+        <button type="button" id="retry" class="button secondary">Reintentar</button>
+      </div>
+
+      <section class="card balance-card" aria-labelledby="balance-title">
+        <h2 id="balance-title">Tu saldo</h2>
+        <p id="balance-amount" class="balance-amount">Cargando…</p>
+        <p id="balance-text" class="balance-text"></p>
+      </section>
+
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Añadir gasto</h2>
+        <form id="expense-form" novalidate>
+          <div class="field">
+            <label for="amount">Importe</label>
+            <div class="amount-wrap">
+              <input
+                id="amount"
+                name="amount"
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder="0,00"
+                aria-describedby="amount-error"
+                enterkeyhint="done"
+                required
+              />
+              <span class="amount-suffix" aria-hidden="true">€</span>
+            </div>
+            <p id="amount-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="concept">Concepto</label>
+            <input
+              id="concept"
+              name="concept"
+              type="text"
+              maxlength="80"
+              autocomplete="off"
+              placeholder="Compra semanal"
+              aria-describedby="concept-error"
+              required
+            />
+            <p id="concept-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="payer">Pagó</label>
+            <select id="payer" name="payer" aria-describedby="payer-error" required disabled>
+              <option value="">Cargando…</option>
+            </select>
+            <p id="payer-error" class="field-error" role="alert" hidden></p>
+          </div>
+
+          <p class="hint">Los gastos se reparten entre Ana, Luis y Bea.</p>
+
+          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+
+          <button type="submit" id="submit" class="button primary">Guardar gasto</button>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="expenses-title">
+        <h2 id="expenses-title">Gastos</h2>
+        <p id="expenses-empty" class="empty">Cargando…</p>
+        <ul id="expenses" class="expenses" aria-label="Lista de gastos" hidden></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>La suma de saldos es <span id="balances-total">Cargando…</span></p>
+    </footer>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
