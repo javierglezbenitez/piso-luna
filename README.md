@@ -1,6 +1,6 @@
 # Piso Luna — Gastos compartidos
-> ## - Este proyecto es un ejemplo de mi oficina de agentes de IA
-> Esta app de gastos se usó para mostrar cómo trabaja una **oficina virtual de 16 agentes de IA**, desde el encargo hasta el despliegue. Lo importante no es solo la app, sino **cómo se construyó**: con modelos gratuitos, bajo mi dirección y revisión.
+> ## - Desarrollo de software mediante una oficina virtual de 16 agentes de IA
+> Esta app de gastos se usó para mostrar cómo trabaja una **oficina virtual de 16 agentes de IA**, desde el encargo hasta el despliegue. Lo importante no es solo la app, sino **cómo se construyó**: con modelos gratuitos, bajo mi dirección y revisión. Esta versión es simplemente una copia de la aplicación original, creada para mostrar el resultado de este modelo de desarrollo.
 
 Aplicación web mínima para apuntar gastos compartidos de un piso y ver cuánto debe o le deben a cada persona. El piso es fijo («Piso Luna») y tiene 3 miembros: **Ana, Luis y Bea**.
 
